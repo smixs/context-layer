@@ -24,7 +24,7 @@ Go through the remaining rule lines and sort each one:
 Build checks with the tools the repository already uses: its linter, test runner, pre-commit hooks, CI. Agent hooks work too: in Claude Code a PreToolUse hook can block an action before it runs and return the reason to the agent. A check is useful to an agent when:
 
 - **It fails.** Agents skip warnings, so a rule worth checking is an error.
-- **Its message says the fix.** "`services/old/` does not exist. Fix the path in MAP.md or delete the line" lets the agent repair the problem without guessing.
+- **Its message says the fix.** "`services/old/` does not exist. Fix the path in MOC.md or delete the line" lets the agent repair the problem without guessing.
 - **It follows a real failure.** One mistake, one permanent check: the ratchet. Remove a check when a newer model no longer makes that mistake.
 
 Before writing a rule against a bad pattern, search for where the agent learned it: `eslint-disable`, `@ts-ignore`, `# noqa` and similar suppressions get copied from neighbouring files. Fix those examples first.
@@ -40,7 +40,7 @@ Offer this to the user, adapted to their stack. It fails when a link in the laye
 LIMIT=100   # agreed size of the root AGENTS.md
 errors=""
 
-for doc in AGENTS.md MAP.md GLOSSARY.md; do
+for doc in AGENTS.md MOC.md glossary.md; do
   [ -f "$doc" ] || continue
   for target in $(grep -oE '\]\([^)#[:space:]]+' "$doc" | sed 's/^](//' | grep -vE '^[a-z]+:'); do
     [ -e "$target" ] || errors="$errors
@@ -52,11 +52,11 @@ lines=$(wc -l < AGENTS.md | tr -d ' ')
 [ "$lines" -le "$LIMIT" ] || errors="$errors
 AGENTS.md: $lines lines, limit $LIMIT. Move details into a nested AGENTS.md or a skill."
 
-if [ -f MAP.md ]; then
+if [ -f MOC.md ]; then
   for dir in */; do
     name=${dir%/}
-    grep -qF "]($name/" MAP.md || grep -qF "]($name)" MAP.md || errors="$errors
-MAP.md: folder '$name' is missing. Add a line for it, or list it under Not mapped."
+    grep -qF "]($name/" MOC.md || grep -qF "]($name)" MOC.md || errors="$errors
+MOC.md: folder '$name' is missing. Add a line for it, or list it under Not mapped."
   done
 fi
 
@@ -87,7 +87,7 @@ If the user has a set of repeatable tasks, compare the old and new layer on them
 |---|---|---|
 | CLAUDE.md | 212 | deleted |
 | AGENTS.md | 40 | 96 |
-| MAP.md | — | 31 |
+| MOC.md | — | 31 |
 
 Lines loaded at session start: <before> → <after>
 Checks added: <name: what it catches>

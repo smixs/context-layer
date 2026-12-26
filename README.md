@@ -16,6 +16,7 @@
   <a href="#что-это"><b>Что это</b></a> ·
   <a href="#установка"><b>Установка</b></a> ·
   <a href="#как-запустить"><b>Как запустить</b></a> ·
+  <a href="#лучшие-практики-ax"><b>Практики AX</b></a> ·
   <a href="#семь-шагов"><b>Семь шагов</b></a> ·
   <a href="#что-получится"><b>Что получится</b></a> ·
   <a href="#источники"><b>Источники</b></a> ·
@@ -44,10 +45,10 @@ npx skills add smixs/context-layer
 
 | Агент | Команда | Куда ляжет скилл |
 |---|---|---|
-| **Claude Code** | `npx skills add smixs/context-layer -a claude-code` | `.claude/skills/context-layer/` |
-| **Codex** | `npx skills add smixs/context-layer -a codex` | `.agents/skills/context-layer/` |
-| **Cursor** | `npx skills add smixs/context-layer -a cursor` | `.agents/skills/context-layer/` |
-| **Gemini CLI** | `npx skills add smixs/context-layer -a gemini-cli` | `.agents/skills/context-layer/` |
+| **Claude Code** | `npx skills add smixs/context-layer -a claude-code` | `.claude/skills/ax/` |
+| **Codex** | `npx skills add smixs/context-layer -a codex` | `.agents/skills/ax/` |
+| **Cursor** | `npx skills add smixs/context-layer -a cursor` | `.agents/skills/ax/` |
+| **Gemini CLI** | `npx skills add smixs/context-layer -a gemini-cli` | `.agents/skills/ax/` |
 
 Добавьте `-g`, чтобы скилл работал во всех проектах, а не только в текущем.
 
@@ -56,11 +57,11 @@ npx skills add smixs/context-layer
 
 ```bash
 git clone https://github.com/smixs/context-layer.git /tmp/context-layer
-cp -R /tmp/context-layer/context-layer ~/.claude/skills/   # Claude Code
-cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
+cp -R /tmp/context-layer/ax ~/.agents/skills/   # Codex, Cursor, Gemini CLI и другие
+cp -R /tmp/context-layer/ax ~/.claude/skills/   # Claude Code
 ```
 
-Другой агент: положите папку `context-layer` в его папку скиллов (смотрите документацию агента). Можно и без установки: скажите агенту «прочитай context-layer/SKILL.md и сделай по нему».
+Другой агент: положите папку `ax` в его папку скиллов (смотрите документацию агента). Можно и без установки: скажите агенту «прочитай ax/SKILL.md и сделай по нему».
 
 </details>
 
@@ -70,15 +71,28 @@ cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
 
 > **собери мне контекстный слой**
 
-Сработают и такие просьбы:
+Короткая команда - `ax`: агент посмотрит папку, ничего не меняя, и покажет, где ему приходится угадывать. Сработают и такие просьбы:
 
 ```text
+сделай AX для нашей утилиты: агент путает команды
 переведи мои CLAUDE.md на AGENTS.md
 агент угадывает и не слушается правил, почисти их
 сожми мой AGENTS.md в карту на сто строк
 ```
 
-В Codex назовите скилл прямо: `$context-layer собери мне контекстный слой`. Новые версии Codex по умолчанию подбирают скилл по имени, а не по описанию. В Claude Code можно набрать `/context-layer`.
+В Codex назовите скилл прямо: `$ax собери мне контекстный слой`. Новые версии Codex по умолчанию подбирают скилл по имени, а не по описанию. В Claude Code можно набрать `/ax`.
+
+Раньше скилл назывался `context-layer`. Если ставили его до 26 декабря 2026, удалите старую папку `context-layer` и поставьте заново той же командой.
+
+## Лучшие практики AX
+
+AX (agent experience) - то же, что UX, только для агента. В UX правило «не заставляй думать», в AX - «не заставляй угадывать» (don't make me guess). Кроме сборки контекстного слоя скилл умеет ещё три вещи:
+
+| Просьба | Что сделает агент | Подробности |
+|---|---|---|
+| «какие лучшие практики AX?» | двенадцать правил, у каждого причина | [`SKILL.md`](ax/SKILL.md) |
+| «сделай наш CLI, API или сайт удобным для агента» | проверит ошибки, вывод, параметры и опасные действия на настоящей задаче | [`tools-and-services.md`](ax/references/tools-and-services.md) |
+| «агент врёт, что готово, и не слушается» | найдёт причину по симптому и предложит лечение | [`symptoms.md`](ax/references/symptoms.md) |
 
 ## Семь шагов
 
@@ -90,13 +104,13 @@ cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
 
 | Шаг | Что делает агент | Подробности |
 |---|---|---|
-| **1. Опись** | Все файлы правил, сколько в них строк, где дубли и противоречия. До вашего «да» агент ничего не меняет. | [`inventory.md`](context-layer/references/inventory.md) |
-| **2. Один источник правды** | Всё переезжает в AGENTS.md. Claude Code читает AGENTS.md, только если рядом нет CLAUDE.md, поэтому два файла незаметно расходятся. Старые файлы агент удаляет только с вашего согласия. | [`one-source.md`](context-layer/references/one-source.md) |
-| **3. Корень - карта** | Корневой AGENTS.md сжимается примерно до ста строк. В нём таблица «делаешь X - читай Y», подробности лежат в других файлах. | [`root-map.md`](context-layer/references/root-map.md) |
-| **4. Карта проектов** | `MAP.md`: для каждого проекта где лежит, в каком состоянии, кто отвечает, и одна строка о том, зачем туда заглядывать. | [`project-map.md`](context-layer/references/project-map.md) |
-| **5. Словарь** | `GLOSSARY.md`: ваши слова, которые модель поймёт по-своему: внутренние названия, жаргон команды. Значения агент спрашивает у вас и сам их не придумывает. | [`glossary.md`](context-layer/references/glossary.md) |
-| **6. Вложенные файлы и скиллы** | Отдельный AGENTS.md получает только папка, которая правда отличается от остальных. Повторяющиеся процедуры (выпуск версии, отчёт) становятся скиллами. | [`nesting-and-skills.md`](context-layer/references/nesting-and-skills.md) |
-| **7. Правила в проверки** | Всё, что может проверить машина, уходит в линтер, тест или хук. В тексте остаются только решения, где нужно суждение. В конце агент чистит повторы и крик капсом и показывает, сколько строк было и сколько стало. | [`checks-and-audit.md`](context-layer/references/checks-and-audit.md) |
+| **1. Опись** | Все файлы правил, сколько в них строк, где дубли и противоречия. До вашего «да» агент ничего не меняет. | [`inventory.md`](ax/references/inventory.md) |
+| **2. Один источник правды** | Всё переезжает в AGENTS.md. Claude Code читает AGENTS.md, только если рядом нет CLAUDE.md, поэтому два файла незаметно расходятся. Старые файлы агент удаляет только с вашего согласия. | [`one-source.md`](ax/references/one-source.md) |
+| **3. Корень - карта** | Корневой AGENTS.md сжимается примерно до ста строк. В нём таблица «делаешь X - читай Y», подробности лежат в других файлах. | [`root-map.md`](ax/references/root-map.md) |
+| **4. Карта проектов** | `MOC.md`: для каждого проекта где лежит, в каком состоянии, кто отвечает, и одна строка о том, зачем туда заглядывать. | [`project-map.md`](ax/references/project-map.md) |
+| **5. Словарь** | `glossary.md`: ваши слова, которые модель поймёт по-своему: внутренние названия, жаргон команды. Значения агент спрашивает у вас и сам их не придумывает. | [`glossary.md`](ax/references/glossary.md) |
+| **6. Вложенные файлы и скиллы** | Отдельный AGENTS.md получает только папка, которая правда отличается от остальных. Повторяющиеся процедуры (выпуск версии, отчёт) становятся скиллами. | [`nesting-and-skills.md`](ax/references/nesting-and-skills.md) |
+| **7. Правила в проверки** | Всё, что может проверить машина, уходит в линтер, тест или хук. В тексте остаются только решения, где нужно суждение. В конце агент чистит повторы и крик капсом и показывает, сколько строк было и сколько стало. | [`checks-and-audit.md`](ax/references/checks-and-audit.md) |
 
 ### Почему агент всё время спрашивает вас
 
@@ -108,8 +122,8 @@ cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
 |---|---|
 | Несколько файлов правил, которые повторяют и опровергают друг друга | Один `AGENTS.md`, старые файлы удалены или сведены к ссылке, с вашего согласия |
 | Длинная простыня, которую агент читает каждый раз целиком | Корень примерно на сто строк: таблица «делаешь X - читай Y» |
-| Агент ищет нужный проект наугад | `MAP.md`: путь, состояние, кто отвечает, зачем туда идти |
-| Модель понимает ваши слова по-своему | `GLOSSARY.md`: значения дали вы, а не модель |
+| Агент ищет нужный проект наугад | `MOC.md`: путь, состояние, кто отвечает, зачем туда идти |
+| Модель понимает ваши слова по-своему | `glossary.md`: значения дали вы, а не модель |
 | «Не забудь прогнать тесты» строкой в правилах | Линтер, тест или хук, который падает с понятной подсказкой |
 
 Примерно так выглядит папка после прогона:
@@ -117,8 +131,8 @@ cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
 ```text
 ваша-папка/
 ├── AGENTS.md         карта на сто строк: «делаешь X - читай Y»
-├── MAP.md            проекты: где лежит, состояние, кто отвечает
-├── GLOSSARY.md       ваши слова и их значения
+├── MOC.md            проекты: где лежит, состояние, кто отвечает
+├── glossary.md       ваши слова и их значения
 ├── billing/
 │   └── AGENTS.md     только то, чем эта папка отличается
 └── .agents/skills/   повторяемые процедуры: выпуск версии, отчёт
@@ -128,25 +142,27 @@ cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
 
 ## Что внутри
 
-Скилл лежит в папке [`context-layer/`](context-layer/). Вход - [`SKILL.md`](context-layer/SKILL.md): он ведёт агента по шагам и на каждом шаге отправляет в нужный справочник.
+Скилл лежит в папке [`ax/`](ax/). Вход - [`SKILL.md`](ax/SKILL.md): он ведёт агента по шагам и на каждом шаге отправляет в нужный справочник.
 
 | Файл | О чём |
 |---|---|
-| [`SKILL.md`](context-layer/SKILL.md) | правила прогона, семь шагов с условием готовности, итоговый отчёт, частые ошибки |
-| [`inventory.md`](context-layer/references/inventory.md) | где искать файлы правил, какой инструмент что читает и когда, форма отчёта |
-| [`one-source.md`](context-layer/references/one-source.md) | как свести всё в AGENTS.md и проверить, что каждый агент его правда читает |
-| [`root-map.md`](context-layer/references/root-map.md) | что оставить в корне, что вынести, таблица «делаешь X - читай Y» |
-| [`project-map.md`](context-layer/references/project-map.md) | формат `MAP.md` и как не дать карте устареть |
-| [`glossary.md`](context-layer/references/glossary.md) | какие слова собирать и как спрашивать их значения |
-| [`nesting-and-skills.md`](context-layer/references/nesting-and-skills.md) | когда папке нужен свой AGENTS.md и когда процедура становится скиллом |
-| [`checks-and-audit.md`](context-layer/references/checks-and-audit.md) | правила в проверки, проверка карты, финальная чистка и отчёт |
-| [`sources.md`](context-layer/references/sources.md) | откуда взято каждое утверждение скилла |
+| [`SKILL.md`](ax/SKILL.md) | проверка «где агент угадывает», практики AX, семь шагов с условием готовности, частые ошибки |
+| [`inventory.md`](ax/references/inventory.md) | где искать файлы правил, какой инструмент что читает и когда, форма отчёта |
+| [`one-source.md`](ax/references/one-source.md) | как свести всё в AGENTS.md и проверить, что каждый агент его правда читает |
+| [`root-map.md`](ax/references/root-map.md) | что оставить в корне, что вынести, таблица «делаешь X - читай Y» |
+| [`project-map.md`](ax/references/project-map.md) | формат `MOC.md` и как не дать карте устареть |
+| [`glossary.md`](ax/references/glossary.md) | какие слова собирать и как спрашивать их значения |
+| [`nesting-and-skills.md`](ax/references/nesting-and-skills.md) | когда папке нужен свой AGENTS.md и когда процедура становится скиллом |
+| [`checks-and-audit.md`](ax/references/checks-and-audit.md) | правила в проверки, проверка карты, финальная чистка и отчёт |
+| [`tools-and-services.md`](ax/references/tools-and-services.md) | AX утилит, API, MCP и сайтов: ошибки, вывод, параметры, опасные действия |
+| [`symptoms.md`](ax/references/symptoms.md) | симптом, причина, лечение: агент забывает, срезает углы, не понимает, путается в инструментах |
+| [`sources.md`](ax/references/sources.md) | откуда взято каждое утверждение скилла |
 
 Работает в Claude Code, Codex, Cursor, Gemini CLI и любом агенте, который читает `SKILL.md`.
 
 ## Источники
 
-Каждое утверждение скилла опирается на источник, полный список в [`sources.md`](context-layer/references/sources.md). Главные:
+Каждое утверждение скилла опирается на источник, полный список в [`sources.md`](ax/references/sources.md). Главные:
 
 - [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988), ETH Zurich и LogicStar: файлы правил чаще мешают, чем помогают, и делают работу дороже.
 - [Harness engineering](https://openai.com/index/harness-engineering/), OpenAI: AGENTS.md примерно на сто строк, «карта, а не энциклопедия», линтеры с подсказкой, как исправить.
@@ -165,13 +181,13 @@ cp -R /tmp/context-layer/context-layer ~/.agents/skills/   # Codex
 
 ## In English
 
-**context-layer** is an agent skill that builds the context layer of your folders or repo: everything an agent reads before it starts to guess. It merges `CLAUDE.md`, `GEMINI.md`, `.cursorrules` and Copilot instructions into one `AGENTS.md`, cuts the root to a map of about 100 lines, adds a project map (`MAP.md`), a glossary of your own terms (`GLOSSARY.md`), nested files and skills, and turns rules a machine can verify into checks. One step, one git commit; every line the agent writes itself waits for your yes.
+**ax** (repository `context-layer`) is an agent skill for agent experience. UX says "don't make me think"; AX says "don't make me guess". It holds twelve AX best practices, a review for tools, APIs and sites, a symptom table for agents that misbehave, and it builds the context layer of your folders or repo: everything an agent reads before it starts to guess. It merges `CLAUDE.md`, `GEMINI.md`, `.cursorrules` and Copilot instructions into one `AGENTS.md`, cuts the root to a map of about 100 lines, adds a project map (`MOC.md`), a glossary of your own terms (`glossary.md`), nested files and skills, and turns rules a machine can verify into checks. One step, one git commit; every line the agent writes itself waits for your yes.
 
 ```bash
 npx skills add smixs/context-layer
 ```
 
-Then tell your agent: *"build my context layer"*. Works in Claude Code, Codex, Cursor, Gemini CLI and any agent that reads `SKILL.md`. License: [CC BY 4.0](LICENSE), attribution required.
+Then tell your agent: *"ax"* or *"build my context layer"*. Works in Claude Code, Codex, Cursor, Gemini CLI and any agent that reads `SKILL.md`. License: [CC BY 4.0](LICENSE), attribution required.
 
 <p align="center">
   <sub>Сергей Шима · <a href="https://majento.ai">Majento.ai</a> · <a href="https://t.me/aimastersme">t.me/aimastersme</a> · <a href="https://github.com/smixs/visual-story">visual-story</a> · <a href="https://github.com/smixs/visual-skills">visual-skills</a> · context-layer</sub>

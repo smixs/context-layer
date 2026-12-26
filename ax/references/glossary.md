@@ -8,7 +8,7 @@ Collect words that a model would read differently from the user:
 
 - Internal names: products, services, bots, machines, codenames, team names.
 - Everyday words with a local meaning: "client" versus "customer", "release", "ready", "stop".
-- Abbreviations and nicknames found in the instruction files, MAP.md, docs and recent commit messages.
+- Abbreviations and nicknames found in the instruction files, MOC.md, docs and recent commit messages.
 - Words the user repeats in instructions as if everyone knows them.
 
 General technical terms the model already knows stay out.
@@ -21,7 +21,7 @@ Sometimes renaming beats defining. When a folder or file name misleads the model
 
 ## Format
 
-`GLOSSARY.md` at the root, linked from the root table ("meet a word you do not know → GLOSSARY.md"). It stays out of the always-loaded context; the agent opens it when it meets an unknown word. If two or three words matter on nearly every task, they can sit in the root file instead.
+`glossary.md` at the root, linked from the root table ("meet a word you do not know → glossary.md"). It stays out of the always-loaded context; the agent opens it when it meets an unknown word. If two or three words matter on nearly every task, they can sit in the root file instead.
 
 ```markdown
 # Glossary

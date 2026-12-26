@@ -1,6 +1,6 @@
-# Step 4: Project map (MAP.md)
+# Step 4: Project map (MOC.md)
 
-A map of everything that exists, so the agent stops guessing where things live. It sits in `MAP.md` at the root, reached from the root table. If the folder already has a map under another name, keep that name.
+A map of everything that exists, so the agent stops guessing where things live. It sits in `MOC.md` at the root, reached from the root table. If the folder already has a map under another name, keep that name.
 
 ## What goes in
 
@@ -30,6 +30,6 @@ One index line per entry, in the format Claude Code uses for its memory index: a
 
 ## Keep it fresh
 
-At the top of MAP.md, write the date of the last check. A stale map is worse than none: the agent trusts an old path and walks into it. Step 7 adds a check that every link in the map still opens and every top-level folder appears in the map. Agree with the user how the map gets re-checked: a scheduled agent run, a reminder, or the next run of this skill.
+At the top of MOC.md, write the date of the last check. A stale map is worse than none: the agent trusts an old path and walks into it. Step 7 adds a check that every link in the map still opens and every top-level folder appears in the map. Agree with the user how the map gets re-checked: a scheduled agent run, a reminder, or the next run of this skill.
 
-When the list grows long, split it by area into sub-maps and keep MAP.md as the index of those maps.
+When the list grows long, split it by area into sub-maps and keep MOC.md as the index of those maps.

@@ -16,8 +16,8 @@ The root file loads in every session, so every line costs attention on every tas
 |---|---|
 | Rules for one module or subfolder | That folder's AGENTS.md (step 6) |
 | A multi-step procedure | A skill (step 6) |
-| Project list, statuses, owners | MAP.md (step 4) |
-| The team's own words | GLOSSARY.md (step 5) |
+| Project list, statuses, owners | MOC.md (step 4) |
+| The team's own words | glossary.md (step 5) |
 | Rules a machine can check | A linter rule, test or hook (step 7) |
 | What the agent finds by looking: folder listings, package scripts, "tests are in /tests" | Delete |
 | History and the reasons behind past decisions | A decisions or docs file, linked from the table |
@@ -32,8 +32,8 @@ Each row is a pointer. Lead with the situation the agent will recognize, and poi
 | When you | Read |
 |---|---|
 | work on the web app | [web/AGENTS.md](web/AGENTS.md) |
-| look for a project, its owner or status | [MAP.md](MAP.md) |
-| meet a word you do not know | [GLOSSARY.md](GLOSSARY.md) |
+| look for a project, its owner or status | [MOC.md](MOC.md) |
+| meet a word you do not know | [glossary.md](glossary.md) |
 | prepare a release | skill `release` |
 ```
 
