@@ -26,7 +26,7 @@ Start from the folder's AGENTS.md, or create it. Then take each line of the othe
 
 Tool-only lines:
 
-- **Claude Code only** (its hooks, its slash commands): a CLAUDE.md whose first line is `@AGENTS.md`, with the Claude-only lines below it. Claude Code then loads both through the import. A symlink `CLAUDE.md -> AGENTS.md` also works where the user's systems handle symlinks well.
+- **Claude Code only** (its hooks, its slash commands): a `## Claude Code` section in the same AGENTS.md. Do not keep a CLAUDE.md or a symlink for them: a second file is a second place to edit, and the copies drift apart.
 - **Cursor rules with file patterns** (`.cursor/rules/*` with globs): these load only for matching files, so they already save context. Keep them, or turn them into a nested AGENTS.md that every tool reads (step 6).
 - **Copilot path rules** (`.github/instructions/*.instructions.md`): same choice as for Cursor.
 
@@ -38,8 +38,8 @@ After each folder, show the diff and the list "kept / moved / dropped / asked".
 
 Ask before each deletion. Recommend:
 
-- `CLAUDE.md`: delete it. If the user wants Claude-only lines, reduce it to the `@AGENTS.md` import plus those lines.
-- `CLAUDE.local.md`: it also hides AGENTS.md from Claude Code. Move its personal lines to `~/.claude/CLAUDE.md`, which does not hide AGENTS.md, or have the user set "Project instructions" to `claude-md-and-agents-md` in Claude Code's `/config`.
+- `CLAUDE.md`: delete it after the merge, or rename it to `AGENTS.md` when there was no `AGENTS.md`. Then fix every reference to the old name (`grep -rn 'CLAUDE\.md'`).
+- `CLAUDE.local.md`: it also hides AGENTS.md from Claude Code. Move its personal lines to `~/AGENTS.md`, which loads for every project in the home folder, and delete the file.
 - `GEMINI.md`: delete it after merging, and point Gemini CLI at AGENTS.md in `.gemini/settings.json`:
 
   ```json
